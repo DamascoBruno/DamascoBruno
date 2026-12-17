@@ -1,0 +1,87 @@
+<svg width="900" height="122" viewBox="0 0 900 122" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Unified Pitch-Black + Crimson Background (exact match with profile-card.svg) -->
+    <linearGradient id="footerBg" x1="0" y1="0" x2="900" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080204"/>
+      <stop offset="50%" stop-color="#110407"/>
+      <stop offset="100%" stop-color="#080204"/>
+    </linearGradient>
+
+    <radialGradient id="footerGlow" cx="0.5" cy="0.5" r="0.65">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#080204" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="footerBorder" x1="0" y1="0" x2="900" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#7f1d1d" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <pattern id="footerGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ef4444" stroke-width="0.5" stroke-opacity="0.065"/>
+    </pattern>
+
+    <filter id="fGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .star-pulse { animation: sPulse 3.2s ease-in-out infinite; }
+    @keyframes sPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  </style>
+
+  <!-- Unified Card Shell -->
+  <rect x="1" y="1" width="898" height="120" rx="16" fill="url(#footerBg)" stroke="url(#footerBorder)" stroke-width="1.4"/>
+  <rect x="2" y="2" width="896" height="118" rx="15" fill="url(#footerGrid)"/>
+  <rect x="2" y="2" width="896" height="118" rx="15" fill="url(#footerGlow)"/>
+
+  <!-- Devil Union Corner Brackets -->
+  <path d="M 16 30 L 16 16 L 30 16" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.65" fill="none"/>
+  <path d="M 884 30 L 884 16 L 870 16" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.65" fill="none"/>
+  <path d="M 16 92 L 16 106 L 30 106" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
+  <path d="M 884 92 L 884 106 L 870 106" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
+
+  <!-- Left: Devil Union 4-Point Star + Quote -->
+  <g transform="translate(46, 36)" class="star-pulse" filter="url(#fGlow)">
+    <path d="M 0 -9 L 2.4 -2.4 L 9 0 L 2.4 2.4 L 0 9 L -2.4 2.4 L -9 0 L -2.4 -2.4 Z" fill="#ef4444"/>
+  </g>
+  <text x="66" y="40" fill="#fca5a5" font-size="10.5" letter-spacing="2.6" class="mono">5-LEAF GRIMOIRE // ANTI-MAGIC ARSENAL</text>
+  <text x="44" y="71" fill="#fef2f2" font-size="15.5" font-weight="600" class="sans">"Surpass your limits. 1% stronger every single day."</text>
+  <text x="44" y="95" fill="#a1a1aa" font-size="11" letter-spacing="0.8" class="mono">AI &amp; Full-Stack Engineer  &#8226;  Building in black &amp; crimson</text>
+
+  <!-- Vertical Crimson Divider -->
+  <line x1="478" y1="24" x2="478" y2="98" stroke="#ef4444" stroke-width="1" stroke-opacity="0.28"/>
+
+  <!-- Right: Unified Crimson Tech Stack Pills (2 crisp rows, perfectly aligned) -->
+  <g transform="translate(504, 24)">
+    <!-- Row 1 -->
+    <rect x="0" y="0" width="112" height="30" rx="7" fill="#130508" stroke="#ef4444" stroke-width="1" stroke-opacity="0.62"/>
+    <circle cx="16" cy="15" r="3" fill="#ef4444"/>
+    <text x="64" y="19" fill="#fef2f2" font-size="11.5" font-weight="600" letter-spacing="1.2" text-anchor="middle" class="mono">PYTHON</text>
+
+    <rect x="124" y="0" width="112" height="30" rx="7" fill="#130508" stroke="#ef4444" stroke-width="1" stroke-opacity="0.62"/>
+    <circle cx="140" cy="15" r="3" fill="#ef4444"/>
+    <text x="188" y="19" fill="#fef2f2" font-size="11.5" font-weight="600" letter-spacing="1.2" text-anchor="middle" class="mono">AI / ML</text>
+
+    <rect x="248" y="0" width="112" height="30" rx="7" fill="#130508" stroke="#ef4444" stroke-width="1" stroke-opacity="0.62"/>
+    <circle cx="264" cy="15" r="3" fill="#ef4444"/>
+    <text x="312" y="19" fill="#fef2f2" font-size="11.5" font-weight="600" letter-spacing="1.2" text-anchor="middle" class="mono">REACT</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="42" width="174" height="30" rx="7" fill="#130508" stroke="#dc2626" stroke-width="1" stroke-opacity="0.58"/>
+    <circle cx="18" cy="57" r="3" fill="#f87171"/>
+    <text x="95" y="61" fill="#fef2f2" font-size="11.5" font-weight="600" letter-spacing="1.2" text-anchor="middle" class="mono">NODE.JS</text>
+
+    <rect x="186" y="42" width="174" height="30" rx="7" fill="#130508" stroke="#dc2626" stroke-width="1" stroke-opacity="0.58"/>
+    <circle cx="204" cy="57" r="3" fill="#f87171"/>
+    <text x="281" y="61" fill="#fef2f2" font-size="11.5" font-weight="600" letter-spacing="1.2" text-anchor="middle" class="mono">TYPESCRIPT</text>
+  </g>
+</svg>
