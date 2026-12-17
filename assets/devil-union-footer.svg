@@ -1,9 +1,16 @@
-<svg width="900" height="106" viewBox="0 0 900 106" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="108" viewBox="0 0 900 108" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="footerBg" x1="0" y1="0" x2="900" y2="106" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#09090b"/>
-      <stop offset="100%" stop-color="#0d0a0c"/>
+    <pattern id="footerTone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.0" fill="#ffffff" fill-opacity="0.04"/>
+      <circle cx="6" cy="6" r="1.0" fill="#ffffff" fill-opacity="0.04"/>
+    </pattern>
+    <linearGradient id="fMask" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <mask id="brToneMask">
+      <rect x="0" y="0" width="900" height="108" fill="url(#fMask)"/>
+    </mask>
   </defs>
 
   <style>
@@ -11,37 +18,38 @@
     .mono { font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace; }
   </style>
 
-  <!-- Unified Matte Dark Card Shell -->
-  <rect x="0.75" y="0.75" width="898.5" height="104.5" rx="14" fill="url(#footerBg)" stroke="#23191b" stroke-width="1.2"/>
+  <!-- Unified Matte Manga Ink Panel -->
+  <rect x="1" y="1" width="898" height="106" rx="3" fill="#0a0a0b" stroke="#27272a" stroke-width="1.5"/>
+  <rect x="2" y="2" width="896" height="104" rx="2" fill="url(#footerTone)" mask="url(#brToneMask)"/>
 
-  <!-- Left: Clean Quote & Focus -->
-  <rect x="48" y="30" width="3" height="46" rx="1.5" fill="#b91c1c"/>
-  <text x="64" y="49" fill="#f4f4f5" font-size="14.5" font-weight="600" class="sans">"Surpass your limits. 1% better every day."</text>
-  <text x="64" y="72" fill="#71717a" font-size="12" class="sans">Core Stack  ·  Backend, Applied AI &amp; Full-Stack Architecture</text>
+  <!-- Left: Red Manga Ink Bar + Quote -->
+  <rect x="48" y="28" width="3" height="52" fill="#e11d48"/>
+  <text x="64" y="48" fill="#fafafa" font-size="14.5" font-weight="600" class="sans">"Surpass your limits. 1% better every day."</text>
+  <text x="64" y="72" fill="#71717a" font-size="12" class="sans">Backend, Applied AI &amp; Full-Stack Engineering</text>
 
-  <!-- Vertical Hairline -->
-  <line x1="474" y1="22" x2="474" y2="84" stroke="#1f1a1c" stroke-width="1"/>
+  <!-- Crisp Vertical Manga Panel Divider -->
+  <line x1="474" y1="1" x2="474" y2="107" stroke="#27272a" stroke-width="1.2"/>
 
-  <!-- Right: Clean Matte Dark Tech Pills -->
+  <!-- Right: Sharp Monochrome Manga Tags with Selective Crimson & Emerald Accents -->
   <g transform="translate(502, 20)">
-    <rect x="0" y="0" width="110" height="28" rx="6" fill="#121012" stroke="#281d20" stroke-width="1"/>
-    <circle cx="15" cy="14" r="2.5" fill="#dc2626"/>
-    <text x="62" y="18" fill="#e4e4e7" font-size="11.5" font-weight="500" text-anchor="middle" class="mono">Python</text>
+    <rect x="0" y="0" width="110" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="0" y="0" width="3" height="28" fill="#e11d48"/>
+    <text x="58" y="18" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Python</text>
 
-    <rect x="120" y="0" width="110" height="28" rx="6" fill="#121012" stroke="#281d20" stroke-width="1"/>
-    <circle cx="135" cy="14" r="2.5" fill="#dc2626"/>
-    <text x="182" y="18" fill="#e4e4e7" font-size="11.5" font-weight="500" text-anchor="middle" class="mono">AI / ML</text>
+    <rect x="120" y="0" width="110" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="120" y="0" width="3" height="28" fill="#e11d48"/>
+    <text x="178" y="18" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">AI / ML</text>
 
-    <rect x="240" y="0" width="110" height="28" rx="6" fill="#121012" stroke="#281d20" stroke-width="1"/>
-    <circle cx="255" cy="14" r="2.5" fill="#dc2626"/>
-    <text x="302" y="18" fill="#e4e4e7" font-size="11.5" font-weight="500" text-anchor="middle" class="mono">React</text>
+    <rect x="240" y="0" width="110" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="240" y="0" width="3" height="28" fill="#22c55e"/>
+    <text x="298" y="18" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">React</text>
 
-    <rect x="0" y="38" width="170" height="28" rx="6" fill="#121012" stroke="#281d20" stroke-width="1"/>
-    <circle cx="16" cy="52" r="2.5" fill="#b91c1c"/>
-    <text x="92" y="56" fill="#e4e4e7" font-size="11.5" font-weight="500" text-anchor="middle" class="mono">Node.js</text>
+    <rect x="0" y="38" width="170" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="0" y="38" width="3" height="28" fill="#e11d48"/>
+    <text x="88" y="56" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Node.js</text>
 
-    <rect x="180" y="38" width="170" height="28" rx="6" fill="#121012" stroke="#281d20" stroke-width="1"/>
-    <circle cx="196" cy="52" r="2.5" fill="#b91c1c"/>
-    <text x="272" y="56" fill="#e4e4e7" font-size="11.5" font-weight="500" text-anchor="middle" class="mono">TypeScript</text>
+    <rect x="180" y="38" width="170" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
+    <rect x="180" y="38" width="3" height="28" fill="#e11d48"/>
+    <text x="268" y="56" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">TypeScript</text>
   </g>
 </svg>
