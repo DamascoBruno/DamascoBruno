@@ -43,9 +43,9 @@ FEATURED_REPOS = [
         "chapter": "CH. 02",
     },
     {
-        "name": "BrunoDamasco",
-        "fallback_desc": "Personal portfolio & engineering showcase.",
-        "fallback_lang": "Web",
+        "name": "docaudit-ai",
+        "fallback_desc": "AI-powered document auditing & analysis.",
+        "fallback_lang": "Python",
         "chapter": "CH. 03",
     },
 ]

@@ -13,8 +13,8 @@
   <a href="https://github.com/DamascoBruno/OgasaiEngine">
     <img src="./assets/project-2.svg" alt="OgasaiEngine" width="32.4%" />
   </a>
-  <a href="https://github.com/DamascoBruno/BrunoDamasco">
-    <img src="./assets/project-3.svg" alt="BrunoDamasco" width="32.4%" />
+  <a href="https://github.com/DamascoBruno/docaudit-ai">
+    <img src="./assets/project-3.svg" alt="docaudit-ai" width="32.4%" />
   </a>
 </p>
 
