@@ -1,4 +1,4 @@
-name: Update Dark Profile Card
+name: Update Dark Manga Profile
 
 on:
   schedule:
@@ -27,19 +27,19 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate updated profile card SVG
+      - name: Generate updated dark manga SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: DamascoBruno
         run: python scripts/update_card.py
 
-      - name: Commit and push updated card
+      - name: Commit and push updated SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/profile-card.svg
+          git add assets/*.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update profile card stats"
+            git commit -m "chore: update dark manga profile stats and activity"
             git push
           else
             echo "No changes to commit."

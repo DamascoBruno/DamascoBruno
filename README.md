@@ -1,7 +1,25 @@
 <div align="center">
 
 <a href="https://github.com/DamascoBruno">
-  <img src="./assets/profile-card.svg" alt="Bruno Damasco — AI & Full-Stack Engineer" width="100%" />
+  <img src="./assets/profile-card.svg" alt="Bruno Damasco — Asta x Liebe Dark Manga Profile" width="100%" />
+</a>
+
+<br />
+
+<p align="center">
+  <a href="https://github.com/DamascoBruno/Projeto_TechLearn">
+    <img src="./assets/project-1.svg" alt="Projeto_TechLearn" width="32.4%" />
+  </a>
+  <a href="https://github.com/DamascoBruno/OgasaiEngine">
+    <img src="./assets/project-2.svg" alt="OgasaiEngine" width="32.4%" />
+  </a>
+  <a href="https://github.com/DamascoBruno/BrunoDamasco">
+    <img src="./assets/project-3.svg" alt="BrunoDamasco" width="32.4%" />
+  </a>
+</p>
+
+<a href="https://github.com/DamascoBruno">
+  <img src="./assets/contributions-graph.svg" alt="Anti-Magic Contribution Activity" width="100%" />
 </a>
 
 <br />
