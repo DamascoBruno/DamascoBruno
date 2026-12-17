@@ -1,0 +1,28 @@
+<svg width="900" height="44" viewBox="0 0 900 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="crimsonLine" x1="0" y1="22" x2="900" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#991b1b" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#ef4444" stop-opacity="0.95"/>
+      <stop offset="72%" stop-color="#991b1b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="redGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace; }
+    .pulse { animation: redPulse 3.2s ease-in-out infinite; }
+    @keyframes redPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+  </style>
+  <line x1="20" y1="22" x2="345" y2="22" stroke="url(#crimsonLine)" stroke-width="1.2"/>
+  <line x1="555" y1="22" x2="880" y2="22" stroke="url(#crimsonLine)" stroke-width="1.2"/>
+  <polygon class="pulse" points="362,22 368,16 374,22 368,28" fill="#ef4444" filter="url(#redGlow)"/>
+  <text x="450" y="25.5" fill="#fca5a5" font-size="10.5" letter-spacing="3.2" text-anchor="middle" class="mono">GRIMOIRE // ANTI-MAGIC</text>
+  <polygon class="pulse" points="526,22 532,16 538,22 532,28" fill="#ef4444" filter="url(#redGlow)"/>
+</svg>

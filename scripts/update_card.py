@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Generates a dark anime-inspired HUD GitHub Profile Card SVG
-(Solo Leveling [SYSTEM] x Killua Godspeed aesthetic)
-with live GitHub stats and an embedded base64 portrait.
+Generates a dark crimson Asta Devil Union (Black Clover) HUD GitHub Profile Card SVG
+with Anti-Magic aura, animated crimson embers, 3D dot-matrix typography,
+live GitHub stats, and an embedded base64 portrait.
 """
 
 from __future__ import annotations
@@ -22,11 +22,11 @@ OUTPUT_SVG = ROOT / "assets" / "profile-card.svg"
 USERNAME = os.environ.get("GITHUB_USERNAME", "DamascoBruno")
 DISPLAY_FIRST = os.environ.get("PROFILE_FIRST_NAME", "Bruno")
 DISPLAY_LAST = os.environ.get("PROFILE_LAST_NAME", "Damasco")
-TAGLINE = os.environ.get("PROFILE_TAGLINE", "SYSTEM // SHADOW & VOLTAGE")
+TAGLINE = os.environ.get("PROFILE_TAGLINE", "ANTI-MAGIC // DEVIL UNION")
 STACK = os.environ.get("PROFILE_STACK", "Python / AI / Full-Stack / React / Node.js")
-SUBTITLE = os.environ.get("PROFILE_SUBTITLE", "Brazil  •  Building in the dark, shipping in light")
+SUBTITLE = os.environ.get("PROFILE_SUBTITLE", "Brazil  •  Surpass your limits — 1% every day")
 
-# 5x7 dot-matrix font for crisp 3D-dotted headline typography (works without external fonts)
+# 5x7 dot-matrix font for crisp 3D-extruded typography (zero external font dependencies)
 FONT_5X7: dict[str, list[str]] = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
     "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
@@ -58,8 +58,8 @@ FONT_5X7: dict[str, list[str]] = {
 }
 
 
-def render_dot_3d_text(text: str, start_x: float, start_y: float, step: float = 7.2, r: float = 2.35) -> str:
-    """Render 3D-extruded dot-matrix typography (electric ice front + deep blue/shadow depth)."""
+def render_dot_3d_text(text: str, start_x: float, start_y: float, step: float = 6.8, r: float = 2.2) -> str:
+    """Render 3D-extruded dot-matrix typography (ash-white front + crimson mid + blood-red depth)."""
     depth_layer: list[str] = []
     mid_layer: list[str] = []
     front_layer: list[str] = []
@@ -73,22 +73,22 @@ def render_dot_3d_text(text: str, start_x: float, start_y: float, step: float = 
                 if bit == "1":
                     cx = cursor_x + col_idx * step
                     cy = start_y + row_idx * step
-                    # 3D extruded shadow layer (deep royal blue / indigo)
+                    # Deep blood-red 3D extruded shadow
                     depth_layer.append(
-                        f'<circle cx="{cx + 3.2:.1f}" cy="{cy + 3.2:.1f}" r="{r:.2f}" fill="#1e3a8a" opacity="0.72"/>'
+                        f'<circle cx="{cx + 3.2:.1f}" cy="{cy + 3.2:.1f}" r="{r:.2f}" fill="#7f1d1d" opacity="0.82"/>'
                     )
-                    # Mid glow layer (electric cyan-blue)
+                    # Scarlet mid-glow layer
                     mid_layer.append(
-                        f'<circle cx="{cx + 1.5:.1f}" cy="{cy + 1.5:.1f}" r="{r:.2f}" fill="#38bdf8" opacity="0.58"/>'
+                        f'<circle cx="{cx + 1.5:.1f}" cy="{cy + 1.5:.1f}" r="{r:.2f}" fill="#ef4444" opacity="0.65"/>'
                     )
-                    # Crisp bright front layer (ice white-blue)
+                    # Crisp ash-white front face
                     front_layer.append(
-                        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.2f}" fill="#f0f9ff"/>'
+                        f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.2f}" fill="#fef2f2"/>'
                     )
         cursor_x += (cols + 1.35) * step
 
     return (
-        "<g class=\"dot-title\">\n"
+        '<g class="dot-title">\n'
         + "  <g>" + "".join(depth_layer) + "</g>\n"
         + "  <g>" + "".join(mid_layer) + "</g>\n"
         + "  <g>" + "".join(front_layer) + "</g>\n"
@@ -100,7 +100,7 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, int]:
     """Fetch public repos, total stars, contributions (last year), and followers."""
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "dark-profile-card-generator",
+        "User-Agent": "devil-union-profile-card-generator",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -112,7 +112,6 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, int]:
         "followers": 0,
     }
 
-    # Try GraphQL first when token is available (gives exact contribution count)
     if token:
         query = """
         query($login: String!) {
@@ -149,7 +148,6 @@ def fetch_github_stats(username: str, token: str | None) -> dict[str, int]:
         except (urllib.error.URLError, KeyError, json.JSONDecodeError) as exc:
             print(f"[warn] GraphQL fetch failed, falling back to REST: {exc}")
 
-    # REST fallback
     try:
         req = urllib.request.Request(f"https://api.github.com/users/{username}", headers=headers)
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -184,14 +182,14 @@ def fmt_num(value: int) -> str:
 
 
 def build_svg(stats: dict[str, int], avatar_uri: str) -> str:
-    first_dots = render_dot_3d_text(DISPLAY_FIRST, start_x=44, start_y=124, step=7.0, r=2.25)
-    last_dots = render_dot_3d_text(DISPLAY_LAST, start_x=44, start_y=188, step=7.0, r=2.25)
+    first_dots = render_dot_3d_text(DISPLAY_FIRST, start_x=44, start_y=116, step=6.8, r=2.2)
+    last_dots = render_dot_3d_text(DISPLAY_LAST, start_x=44, start_y=178, step=6.8, r=2.2)
 
     avatar_markup = (
-        f'<image href="{avatar_uri}" x="596" y="64" width="248" height="248" '
-        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#portraitClip)" opacity="0.96"/>'
+        f'<image href="{avatar_uri}" x="596" y="62" width="248" height="248" '
+        f'preserveAspectRatio="xMidYMid slice" clip-path="url(#portraitClip)" opacity="0.97"/>'
         if avatar_uri
-        else '<rect x="596" y="64" width="248" height="248" fill="#091224" clip-path="url(#portraitClip)"/>'
+        else '<rect x="596" y="62" width="248" height="248" fill="#120508" clip-path="url(#portraitClip)"/>'
     )
 
     repos_str = fmt_num(stats["repositories"])
@@ -206,66 +204,85 @@ def build_svg(stats: dict[str, int], avatar_uri: str) -> str:
 
     return f'''<svg width="900" height="440" viewBox="0 0 900 440" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Deep Obsidian + Midnight Blue Gradient -->
+    <!-- Pitch-Black Obsidian + Deep Devil Crimson Background -->
     <linearGradient id="cardBg" x1="0" y1="0" x2="900" y2="440" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#040711"/>
-      <stop offset="52%" stop-color="#070d1f"/>
-      <stop offset="100%" stop-color="#04060e"/>
+      <stop offset="0%" stop-color="#050203"/>
+      <stop offset="48%" stop-color="#0f0407"/>
+      <stop offset="100%" stop-color="#050103"/>
     </linearGradient>
 
-    <!-- Electric Blue + Subtle Shadow Aura Glows -->
-    <radialGradient id="auraBlue" cx="0.80" cy="0.42" r="0.46">
-      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
-      <stop offset="48%" stop-color="#1d4ed8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#040711" stop-opacity="0"/>
+    <!-- Crimson Anti-Magic Aura Glows -->
+    <radialGradient id="auraCrimson" cx="0.80" cy="0.43" r="0.48">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#991b1b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050203" stop-opacity="0"/>
     </radialGradient>
 
-    <radialGradient id="auraShadow" cx="0.18" cy="0.24" r="0.44">
-      <stop offset="0%" stop-color="#312e81" stop-opacity="0.24"/>
-      <stop offset="60%" stop-color="#0f172a" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#040711" stop-opacity="0"/>
+    <radialGradient id="auraAbyss" cx="0.16" cy="0.78" r="0.46">
+      <stop offset="0%" stop-color="#b91c1c" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#450a0a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050203" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Border Neon Gradient -->
+    <radialGradient id="auraTopLeft" cx="0.12" cy="0.14" r="0.36">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#050203" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Neon Crimson Border -->
     <linearGradient id="borderGlow" x1="0" y1="0" x2="900" y2="440" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
-      <stop offset="35%" stop-color="#1e3a8a" stop-opacity="0.28"/>
-      <stop offset="70%" stop-color="#4338ca" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.50"/>
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.62"/>
+      <stop offset="38%" stop-color="#7f1d1d" stop-opacity="0.35"/>
+      <stop offset="68%" stop-color="#991b1b" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.68"/>
+    </linearGradient>
+
+    <!-- Crimson Energy Bar -->
+    <linearGradient id="energyFill" x1="44" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7f1d1d"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#f87171"/>
     </linearGradient>
 
     <!-- HUD Divider Line -->
     <linearGradient id="dividerGrad" x1="44" y1="0" x2="856" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.05"/>
-      <stop offset="20%" stop-color="#38bdf8" stop-opacity="0.35"/>
-      <stop offset="80%" stop-color="#6366f1" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.06"/>
+      <stop offset="22%" stop-color="#ef4444" stop-opacity="0.48"/>
+      <stop offset="78%" stop-color="#dc2626" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.06"/>
     </linearGradient>
 
-    <!-- Subtle Tech Grid Pattern -->
+    <!-- Anti-Magic Smoke Tendril Gradient -->
+    <linearGradient id="smokeGrad" x1="0" y1="440" x2="420" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#dc2626" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#050203" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Subtle Crimson Tech Grid -->
     <pattern id="hudGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#38bdf8" stroke-width="0.5" stroke-opacity="0.065"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ef4444" stroke-width="0.5" stroke-opacity="0.075"/>
     </pattern>
 
     <!-- Subtle Portrait Scanlines -->
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#020617" fill-opacity="0.22"/>
+      <rect width="4" height="1" fill="#050103" fill-opacity="0.20"/>
     </pattern>
 
     <!-- Octagonal / Chamfered HUD Clip for Portrait -->
     <clipPath id="portraitClip">
-      <polygon points="618,64 822,64 844,86 844,290 822,312 618,312 596,290 596,86"/>
+      <polygon points="618,62 822,62 844,84 844,288 822,310 618,310 596,288 596,84"/>
     </clipPath>
 
     <!-- Portrait Vignette -->
-    <radialGradient id="portraitVignette" cx="0.5" cy="0.48" r="0.62">
-      <stop offset="55%" stop-color="#040711" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#040711" stop-opacity="0.68"/>
+    <radialGradient id="portraitVignette" cx="0.5" cy="0.46" r="0.62">
+      <stop offset="56%" stop-color="#050203" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#050203" stop-opacity="0.66"/>
     </radialGradient>
 
-    <!-- Lightning Glow Filter -->
-    <filter id="electricGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+    <!-- Crimson Glow Filter -->
+    <filter id="crimsonGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -277,108 +294,151 @@ def build_svg(stats: dict[str, int], avatar_uri: str) -> str:
     .mono {{
       font-family: ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', SFMono-Regular, Menlo, Consolas, monospace;
     }}
-    .sans {{
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }}
     .pulse-aura {{
-      animation: auraPulse 4.5s ease-in-out infinite;
+      animation: auraPulse 4.2s ease-in-out infinite;
     }}
-    .bolt-flicker {{
-      animation: boltFlicker 3.8s ease-in-out infinite;
+    .arc-flicker {{
+      animation: arcFlicker 3.4s ease-in-out infinite;
+    }}
+    .arc-flicker-2 {{
+      animation: arcFlicker 4.6s ease-in-out 1.2s infinite;
     }}
     .status-dot {{
-      animation: statusBlink 2.2s ease-in-out infinite;
+      animation: statusBlink 2.0s ease-in-out infinite;
+    }}
+    .ember-1 {{
+      animation: emberPulse 3.6s ease-in-out infinite;
+    }}
+    .ember-2 {{
+      animation: emberPulse 4.4s ease-in-out 1.1s infinite;
     }}
     @keyframes auraPulse {{
-      0%, 100% {{ opacity: 0.78; }}
+      0%, 100% {{ opacity: 0.76; }}
       50% {{ opacity: 1; }}
     }}
-    @keyframes boltFlicker {{
-      0%, 82%, 100% {{ opacity: 0.25; }}
-      86% {{ opacity: 0.95; }}
-      90% {{ opacity: 0.35; }}
-      94% {{ opacity: 0.85; }}
+    @keyframes arcFlicker {{
+      0%, 78%, 100% {{ opacity: 0.28; }}
+      83% {{ opacity: 1; }}
+      88% {{ opacity: 0.35; }}
+      93% {{ opacity: 0.92; }}
     }}
     @keyframes statusBlink {{
       0%, 100% {{ opacity: 0.45; }}
       50% {{ opacity: 1; }}
     }}
+    @keyframes emberPulse {{
+      0%, 100% {{ opacity: 0.25; }}
+      50% {{ opacity: 0.95; }}
+    }}
   </style>
 
   <!-- Main Card Base -->
-  <rect x="1" y="1" width="898" height="438" rx="18" fill="url(#cardBg)" stroke="url(#borderGlow)" stroke-width="1.4"/>
+  <rect x="1" y="1" width="898" height="438" rx="18" fill="url(#cardBg)" stroke="url(#borderGlow)" stroke-width="1.5"/>
   <rect x="2" y="2" width="896" height="436" rx="17" fill="url(#hudGrid)"/>
 
-  <!-- Ambient Shadow & Electric Aura -->
-  <rect x="2" y="2" width="896" height="436" rx="17" fill="url(#auraShadow)"/>
-  <rect class="pulse-aura" x="2" y="2" width="896" height="436" rx="17" fill="url(#auraBlue)"/>
+  <!-- Ambient Devil Union Crimson & Abyss Aura -->
+  <rect x="2" y="2" width="896" height="436" rx="17" fill="url(#auraAbyss)"/>
+  <rect x="2" y="2" width="896" height="436" rx="17" fill="url(#auraTopLeft)"/>
+  <rect class="pulse-aura" x="2" y="2" width="896" height="436" rx="17" fill="url(#auraCrimson)"/>
 
-  <!-- Subtle Corner HUD Brackets -->
-  <path d="M 18 34 L 18 18 L 34 18" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
-  <path d="M 882 34 L 882 18 L 866 18" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55" fill="none"/>
-  <path d="M 18 406 L 18 422 L 34 422" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.45" fill="none"/>
-  <path d="M 882 406 L 882 422 L 866 422" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.45" fill="none"/>
+  <!-- Anti-Magic Dark Crimson Smoke Wisps & Diagonal Slash Accents -->
+  <path d="M 2 438 C 75 385, 130 330, 215 315 C 145 352, 96 398, 42 438 Z" fill="url(#smokeGrad)"/>
+  <path d="M 898 2 C 810 42, 742 88, 650 112 C 740 62, 815 24, 876 2 Z" fill="url(#smokeGrad)"/>
+  <path d="M 488 2 L 568 438" stroke="#ef4444" stroke-width="0.6" stroke-opacity="0.10"/>
+  <path d="M 516 2 L 596 438" stroke="#991b1b" stroke-width="0.6" stroke-opacity="0.09"/>
+
+  <!-- Subtle HUD Crosshair Ticks -->
+  <g stroke="#ef4444" stroke-width="0.9" stroke-opacity="0.28">
+    <path d="M 320 60 L 320 68 M 316 64 L 324 64"/>
+    <path d="M 512 124 L 512 132 M 508 128 L 516 128"/>
+    <path d="M 480 284 L 480 292 M 476 288 L 484 288"/>
+  </g>
+
+  <!-- Floating Anti-Magic Crimson Embers -->
+  <g filter="url(#crimsonGlow)">
+    <circle class="ember-1" cx="468" cy="96" r="1.8" fill="#f87171"/>
+    <circle class="ember-2" cx="542" cy="212" r="1.5" fill="#ef4444"/>
+    <circle class="ember-1" cx="578" cy="318" r="1.7" fill="#fca5a5"/>
+    <circle class="ember-2" cx="868" cy="144" r="1.8" fill="#ef4444"/>
+    <circle class="ember-1" cx="122" cy="332" r="1.4" fill="#f87171"/>
+    <circle class="ember-2" cx="844" cy="326" r="1.5" fill="#dc2626"/>
+  </g>
+
+  <!-- Sharp Corner HUD Brackets -->
+  <path d="M 18 36 L 18 18 L 36 18" stroke="#ef4444" stroke-width="1.6" stroke-opacity="0.72" fill="none"/>
+  <path d="M 882 36 L 882 18 L 864 18" stroke="#ef4444" stroke-width="1.6" stroke-opacity="0.72" fill="none"/>
+  <path d="M 18 404 L 18 422 L 36 422" stroke="#ef4444" stroke-width="1.6" stroke-opacity="0.58" fill="none"/>
+  <path d="M 882 404 L 882 422 L 864 422" stroke="#ef4444" stroke-width="1.6" stroke-opacity="0.58" fill="none"/>
 
   <!-- Top HUD Header Bar -->
-  <circle class="status-dot" cx="48" cy="40" r="3.5" fill="#38bdf8" filter="url(#electricGlow)"/>
-  <text x="61" y="44" fill="#7dd3fc" font-size="11" letter-spacing="2.8" class="mono" opacity="0.88">{tagline_esc}</text>
-  <text x="854" y="44" fill="#94a3b8" font-size="11" letter-spacing="1.4" text-anchor="end" class="mono">@{username_esc}</text>
+  <circle class="status-dot" cx="48" cy="40" r="3.5" fill="#ef4444" filter="url(#crimsonGlow)"/>
+  <text x="61" y="44" fill="#fca5a5" font-size="11" letter-spacing="2.8" class="mono" opacity="0.92">{tagline_esc}</text>
+  <text x="854" y="44" fill="#a1a1aa" font-size="11" letter-spacing="1.4" text-anchor="end" class="mono">@{username_esc}</text>
 
-  <!-- Greeting Label -->
-  <text x="44" y="96" fill="#38bdf8" font-size="11.5" letter-spacing="3.2" class="mono" opacity="0.92">[ PLAYER // ONLINE ]</text>
+  <!-- Grimoire Status Tag -->
+  <text x="44" y="90" fill="#ef4444" font-size="11.5" letter-spacing="3.0" class="mono" opacity="0.95">[ GRIMOIRE // 5-LEAF ACTIVE ]</text>
 
   <!-- 3D Dot-Matrix Protagonist Name -->
   {first_dots}
   {last_dots}
 
   <!-- Tech Stack & Subtitle -->
-  <text x="44" y="276" fill="#e2e8f0" font-size="14.5" font-weight="500" letter-spacing="0.4" class="mono">{stack_esc}</text>
-  <text x="44" y="301" fill="#64748b" font-size="12" letter-spacing="0.5" class="mono">{subtitle_esc}</text>
+  <text x="44" y="256" fill="#fef2f2" font-size="14.5" font-weight="500" letter-spacing="0.4" class="mono">{stack_esc}</text>
+  <text x="44" y="280" fill="#a1a1aa" font-size="12" letter-spacing="0.4" class="mono">{subtitle_esc}</text>
 
-  <!-- Portrait HUD Concentric Rings (Reference-inspired) -->
-  <circle cx="720" cy="188" r="146" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.16" stroke-dasharray="6 8"/>
-  <circle cx="720" cy="188" r="136" stroke="#6366f1" stroke-width="0.8" stroke-opacity="0.18" stroke-dasharray="28 14"/>
+  <!-- Limit Break 1% Energy Bar -->
+  <text x="44" y="308" fill="#fca5a5" font-size="9.5" letter-spacing="2.2" class="mono" opacity="0.88">LIMIT BREAK // 1% EVERY DAY</text>
+  <rect x="44" y="317" width="330" height="5" rx="2.5" fill="#1f0a0e" stroke="#7f1d1d" stroke-width="0.7"/>
+  <rect x="44" y="317" width="276" height="5" rx="2.5" fill="url(#energyFill)" filter="url(#crimsonGlow)"/>
+  <text x="384" y="322.5" fill="#ef4444" font-size="9.5" letter-spacing="1.2" class="mono">MAX</text>
 
-  <!-- Portrait Frame + Embedded Anime Art -->
-  <polygon points="618,64 822,64 844,86 844,290 822,312 618,312 596,290 596,86" fill="#050b18"/>
+  <!-- Portrait HUD Concentric Rings -->
+  <circle cx="720" cy="186" r="146" stroke="#ef4444" stroke-width="0.9" stroke-opacity="0.20" stroke-dasharray="6 8"/>
+  <circle cx="720" cy="186" r="136" stroke="#dc2626" stroke-width="0.9" stroke-opacity="0.24" stroke-dasharray="30 14"/>
+
+  <!-- Portrait Frame + Embedded Smiling Devil Union Art -->
+  <polygon points="618,62 822,62 844,84 844,288 822,310 618,310 596,288 596,84" fill="#090204"/>
   {avatar_markup}
-  <polygon points="618,64 822,64 844,86 844,290 822,312 618,312 596,290 596,86" fill="url(#scanlines)"/>
-  <polygon points="618,64 822,64 844,86 844,290 822,312 618,312 596,290 596,86" fill="url(#portraitVignette)"/>
-  <polygon points="618,64 822,64 844,86 844,290 822,312 618,312 596,290 596,86" fill="none" stroke="#38bdf8" stroke-width="1.35" stroke-opacity="0.65"/>
+  <polygon points="618,62 822,62 844,84 844,288 822,310 618,310 596,288 596,84" fill="url(#scanlines)"/>
+  <polygon points="618,62 822,62 844,84 844,288 822,310 618,310 596,288 596,84" fill="url(#portraitVignette)"/>
+  <polygon points="618,62 822,62 844,84 844,288 822,310 618,310 596,288 596,84" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-opacity="0.78"/>
 
-  <!-- Killua-inspired Electric Sparks Around Portrait -->
-  <g class="bolt-flicker" filter="url(#electricGlow)">
-    <polyline points="586,112 598,122 590,132 602,145" stroke="#38bdf8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="840,232 852,244 845,254 858,268" stroke="#7dd3fc" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <polyline points="782,52 792,62 786,69" stroke="#38bdf8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Anti-Magic Crimson Energy Arcs Around Portrait -->
+  <g class="arc-flicker" filter="url(#crimsonGlow)">
+    <polyline points="582,108 596,120 587,131 601,146" stroke="#ef4444" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="838,226 854,240 845,252 860,268" stroke="#f87171" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g class="arc-flicker-2" filter="url(#crimsonGlow)">
+    <polyline points="784,48 795,59 788,67" stroke="#ef4444" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="592,248 580,260 589,270" stroke="#dc2626" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- Portrait Mini HUD Tag -->
-  <rect x="652" y="302" width="136" height="20" rx="4" fill="#040711" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.55"/>
-  <text x="720" y="315.5" fill="#7dd3fc" font-size="9.5" letter-spacing="2.2" text-anchor="middle" class="mono">RANK S  //  DEV</text>
+  <rect x="640" y="300" width="160" height="21" rx="4" fill="#070204" stroke="#ef4444" stroke-width="1.0" stroke-opacity="0.75"/>
+  <text x="720" y="314" fill="#fca5a5" font-size="9.5" letter-spacing="2.2" text-anchor="middle" class="mono">DEVIL UNION // 100%</text>
 
   <!-- Bottom Stats Divider -->
-  <line x1="44" y1="346" x2="856" y2="346" stroke="url(#dividerGrad)" stroke-width="1"/>
+  <line x1="44" y1="346" x2="856" y2="346" stroke="url(#dividerGrad)" stroke-width="1.1"/>
 
   <!-- Live Stats Row -->
   <g>
-    <text x="44" y="372" fill="#64748b" font-size="10" letter-spacing="2.2" class="mono">REPOSITORIES</text>
-    <text x="44" y="405" fill="#f8fafc" font-size="25" font-weight="700" class="mono">{repos_str}</text>
+    <text x="44" y="372" fill="#a1a1aa" font-size="10" letter-spacing="2.2" class="mono">REPOSITORIES</text>
+    <text x="44" y="405" fill="#fef2f2" font-size="25" font-weight="700" class="mono">{repos_str}</text>
 
-    <circle cx="230" cy="388" r="2.2" fill="#38bdf8" opacity="0.65"/>
+    <circle cx="230" cy="388" r="2.3" fill="#ef4444" opacity="0.80"/>
 
-    <text x="260" y="372" fill="#64748b" font-size="10" letter-spacing="2.2" class="mono">STARS</text>
-    <text x="260" y="405" fill="#f8fafc" font-size="25" font-weight="700" class="mono">{stars_str}</text>
+    <text x="260" y="372" fill="#a1a1aa" font-size="10" letter-spacing="2.2" class="mono">STARS</text>
+    <text x="260" y="405" fill="#fef2f2" font-size="25" font-weight="700" class="mono">{stars_str}</text>
 
-    <circle cx="446" cy="388" r="2.2" fill="#38bdf8" opacity="0.65"/>
+    <circle cx="446" cy="388" r="2.3" fill="#ef4444" opacity="0.80"/>
 
-    <text x="476" y="372" fill="#64748b" font-size="10" letter-spacing="2.2" class="mono">CONTRIBUTIONS</text>
-    <text x="476" y="405" fill="#f8fafc" font-size="25" font-weight="700" class="mono">{contribs_str}</text>
+    <text x="476" y="372" fill="#a1a1aa" font-size="10" letter-spacing="2.2" class="mono">CONTRIBUTIONS</text>
+    <text x="476" y="405" fill="#fef2f2" font-size="25" font-weight="700" class="mono">{contribs_str}</text>
 
-    <circle cx="678" cy="388" r="2.2" fill="#38bdf8" opacity="0.65"/>
+    <circle cx="678" cy="388" r="2.3" fill="#ef4444" opacity="0.80"/>
 
-    <text x="708" y="372" fill="#64748b" font-size="10" letter-spacing="2.2" class="mono">FOLLOWERS</text>
-    <text x="708" y="405" fill="#f8fafc" font-size="25" font-weight="700" class="mono">{followers_str}</text>
+    <text x="708" y="372" fill="#a1a1aa" font-size="10" letter-spacing="2.2" class="mono">FOLLOWERS</text>
+    <text x="708" y="405" fill="#fef2f2" font-size="25" font-weight="700" class="mono">{followers_str}</text>
   </g>
 </svg>
 '''
