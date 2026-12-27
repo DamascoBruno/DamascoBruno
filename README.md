@@ -29,13 +29,13 @@
 <br />
 
 <sub>
-  <a href="https://github.com/DamascoBruno">GitHub</a>
+  <a href="https://bruno-damasco.vercel.app">Portfolio</a>
+  &nbsp;·&nbsp;
+  <a href="https://docauditai.vercel.app">DocAudit AI</a>
+  &nbsp;·&nbsp;
+  <a href="https://linkedin.com/in/brunodamasco">LinkedIn</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/DamascoBruno?tab=repositories">Repositories</a>
-  <!-- Descomente e adicione seus links quando quiser:
-  &nbsp;·&nbsp;
-  <a href="https://linkedin.com/in/seu-linkedin">LinkedIn</a>
-  -->
 </sub>
 
 </div>

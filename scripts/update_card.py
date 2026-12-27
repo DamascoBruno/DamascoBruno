@@ -25,7 +25,7 @@ AVATAR_PATH = ASSETS_DIR / "avatar-anime.jpg"
 USERNAME = os.environ.get("GITHUB_USERNAME", "DamascoBruno")
 DISPLAY_NAME = os.environ.get("PROFILE_NAME", "Bruno Damasco")
 ROLE_LABEL = os.environ.get("PROFILE_ROLE", "ASTA × LIEBE  ·  AI & FULL-STACK ENGINEER")
-STACK = os.environ.get("PROFILE_STACK", "Python  ·  AI  ·  Full-Stack  ·  React  ·  Node.js")
+STACK = os.environ.get("PROFILE_STACK", "Python  ·  FastAPI  ·  Next.js  ·  AI & Automations")
 BIO = os.environ.get("PROFILE_BIO", "Building intelligent systems and modern web products.")
 META = os.environ.get("PROFILE_META", "Brazil  ·  1% better every day")
 

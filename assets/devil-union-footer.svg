@@ -42,11 +42,11 @@
 
     <rect x="240" y="0" width="110" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
     <rect x="240" y="0" width="3" height="28" fill="#22c55e"/>
-    <text x="298" y="18" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">React</text>
+    <text x="298" y="18" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">FastAPI</text>
 
     <rect x="0" y="38" width="170" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
     <rect x="0" y="38" width="3" height="28" fill="#e11d48"/>
-    <text x="88" y="56" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Node.js</text>
+    <text x="88" y="56" fill="#f4f4f5" font-size="11.5" font-weight="600" text-anchor="middle" class="mono">Next.js</text>
 
     <rect x="180" y="38" width="170" height="28" rx="2" fill="#111113" stroke="#27272a" stroke-width="1.2"/>
     <rect x="180" y="38" width="3" height="28" fill="#e11d48"/>
